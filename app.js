@@ -6,7 +6,8 @@ import { getAuth, createUserWithEmailAndPassword,
          reauthenticateWithCredential, EmailAuthProvider }
     from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, collection, getDocs,
-         runTransaction, writeBatch, deleteDoc }
+         runTransaction, writeBatch, deleteDoc,
+         initializeFirestore, persistentLocalCache, persistentMultipleTabManager }
     from "https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js";
 import { initializeAppCheck, ReCaptchaV3Provider }
     from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app-check.js";
@@ -24,7 +25,9 @@ const firebaseConfig = {
 };
 const fbApp  = initializeApp(firebaseConfig);
 const fbAuth = getAuth(fbApp);
-const fbDb   = getFirestore(fbApp);
+const fbDb   = initializeFirestore(fbApp, {
+    localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+});
 
 /* ================================================================
    APP CHECK — Only registered domains can call Firebase APIs.
@@ -778,6 +781,12 @@ async function loadUserDoc(uid) {
     return null;
 }
 
+/* Offline, a Firestore write is queued but its promise stays pending until
+   the server answers, so don't hold up the screen for more than 1.5s. */
+function settleSoon(write) {
+    return Promise.race([write, new Promise(function(done) { setTimeout(done, 1500); })]);
+}
+
 async function saveUserDoc() {
     if (!window.userDoc || !window.userDoc._uid) return;
     const uid  = window.userDoc._uid;
@@ -799,7 +808,7 @@ async function saveUserDoc() {
     ALLOWED_KEYS.forEach(function(k) {
         if (k in src) data[k] = src[k];
     });
-    await setDoc(doc(fbDb, 'users', uid), data, { merge: true });
+    await settleSoon(setDoc(doc(fbDb, 'users', uid), data, { merge: true }));
 }
 
 /* ================================================================
@@ -814,14 +823,14 @@ async function savePublicProfile() {
     const uid = window.userDoc._uid;
     const d   = window.userDoc;
     try {
-        await setDoc(doc(fbDb, 'leaderboard', uid), {
+        await settleSoon(setDoc(doc(fbDb, 'leaderboard', uid), {
             username:   d.username || '',
             avatar:     d.avatar   || '👤',
             high:       Number(d.high)       || 0,
             totalScore: Number(d.totalScore) || 0,
             streak:     Number(d.streak)     || 0,
             badges:     d.badges             || []
-        });
+        }));
     } catch (e) { /* silent — leaderboard profile is supplementary */ }
 }
 

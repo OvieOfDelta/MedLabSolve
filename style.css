@@ -1161,3 +1161,8 @@ label.field-label {
     object-fit: contain;
     opacity: 0.92;
 }
+
+/* App download prompt */
+.app-prompt { margin-top: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 16px; text-align: center; }
+.app-prompt p { margin: 6px 0 10px; font-size: 0.85rem; color: var(--muted); }
+.app-prompt a.btn { display: block; box-sizing: border-box; text-decoration: none; }

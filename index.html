@@ -17,6 +17,8 @@
     <meta name="twitter:description" content="Your Smart Study Companion for MLS MCQs — Free, no download needed.">
     <meta name="twitter:image"       content="https://www.medlabsolve.com/photo.jpg">
 
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4267b2">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -85,6 +87,13 @@
         <button class="btn secondary" onclick="setAuthMode('register')" id="btn-reg">Register New Account</button>
         <button class="btn secondary" onclick="setAuthMode('forgot')"   id="btn-forgot">Forgot Password?</button>
         <button class="btn secondary hidden" onclick="setAuthMode('login')" id="btn-login">Back to Login</button>
+
+        <div id="app-prompt" class="app-prompt hidden">
+            <strong>Study without data</strong>
+            <p>Install the Android app. Log in once online with Remember Me ticked, then practise offline.</p>
+            <a id="app-download" class="btn primary sm" target="_blank" rel="noopener">Download app (APK)</a>
+            <button type="button" id="app-later" class="btn secondary sm">Later</button>
+        </div>
     </div>
 
     <!-- DASHBOARD -->
@@ -277,5 +286,6 @@
 </div>
 
 <script type="module" src="app.js"></script>
+<script src="install.js"></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+{
+  "name": "MedLabSolve",
+  "short_name": "MedLabSolve",
+  "description": "Your Smart Study Companion for MLS MCQs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0f2f5",
+  "theme_color": "#4267b2",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
