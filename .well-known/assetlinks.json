@@ -1,0 +1,1 @@
+[{      "relation": ["delegate_permission/common.handle_all_urls"],      "target": {        "namespace": "android_app",        "package_name": "com.medlabsolve.twa",        "sha256_cert_fingerprints": ["AA:37:B4:8E:84:C1:DE:09:31:5C:2B:E4:19:BC:CD:43:2B:D5:89:6D:04:F3:67:10:06:FF:45:03:91:5A:1F:31"]      }    }]
