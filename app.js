@@ -2371,3 +2371,41 @@ window.logout              = logout;
 window.showToast           = showToast;
 window.toggleCustomFile    = toggleCustomFile;
 window.handleImageUpload   = handleImageUpload;
+
+/* ================================================================
+   PHONE BACK BUTTON
+   Adds one history step per screen level, so "back" goes up a level.
+   ================================================================ */
+(function() {
+    const screens = Array.from(document.querySelectorAll('#app-container > .section'));
+    const visible = function() {
+        const el = screens.find(function(s) { return !s.classList.contains('hidden'); });
+        return el ? el.id : null;   // null while a screen is still loading
+    };
+    const levelOf = function(id) {
+        if (!id || id === 'auth-s' || id === 'main-s') return 0;
+        if (id === 'sub-s') return document.getElementById('sub-title').innerText === currentCat ? 1 : 2;
+        if (id === 'game-s') return 3;
+        if (id === 'res-s') return 2;
+        return 1;                   // leaderboard, settings, trophies, share, admin
+    };
+    const step = function() { return (history.state && history.state.level) || 0; };
+
+    const observer = new MutationObserver(function() {
+        const level = levelOf(visible());
+        for (let n = step() + 1; n <= level; n++) history.pushState({ level: n }, '');
+    });
+    screens.concat(document.getElementById('sub-title')).forEach(function(el) {
+        observer.observe(el, { attributes: true, childList: true });
+    });
+
+    window.addEventListener('popstate', function() {
+        const id = visible();
+        if (id === 'game-s') endQuiz();                 // same as the Stop button
+        else if (id === 'res-s') showSubMenu(currentCat);
+        else if (id === 'sub-s' && levelOf(id) === 2) showSubMenu(currentCat);
+        else if (id === 'auth-s') setAuthMode('login');
+        else if (id && id !== 'main-s') backToMain();
+        else if (step() > 0) history.back();            // skip leftover steps
+    });
+})();
