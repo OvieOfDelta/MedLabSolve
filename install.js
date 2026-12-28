@@ -1,5 +1,5 @@
 // Paste your Google Drive file ID here. The prompt stays hidden until you do.
-const APK_FILE_ID = 'YOUR_FILE_ID';
+const APK_FILE_ID = '14Br_I6G2g_MkgFGnuYNKJ3OBIWdVFSPO';
 
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function() {});
